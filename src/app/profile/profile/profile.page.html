@@ -1,0 +1,141 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Mi Perfil</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="profile-container">
+    <!-- Loading State -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando perfil...</p>
+    </div>
+
+    <!-- Profile Content -->
+    <div *ngIf="!loading && user">
+      <!-- User Info Card -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title class="text-center">
+            <ion-icon name="person-outline" size="large"></ion-icon>
+            <h2>{{ user.name }}</h2>
+            <p class="role-badge">{{ getUserRole() }}</p>
+          </ion-card-title>
+        </ion-card-header>
+      </ion-card>
+
+      <!-- Profile Form -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Información Personal</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <form (ngSubmit)="updateProfile()">
+            <ion-item>
+              <ion-label position="stacked">Nombre *</ion-label>
+              <ion-input 
+                type="text" 
+                [(ngModel)]="profileData.name" 
+                name="name"
+                placeholder="Ingresa tu nombre completo"
+                required>
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Email</ion-label>
+              <ion-input 
+                type="email" 
+                [(ngModel)]="profileData.email" 
+                name="email"
+                placeholder="Email"
+                readonly>
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Teléfono</ion-label>
+              <ion-input 
+                type="tel" 
+                [(ngModel)]="profileData.phone" 
+                name="phone"
+                placeholder="Ingresa tu número de teléfono">
+              </ion-input>
+            </ion-item>
+
+            <ion-item>
+              <ion-label position="stacked">Dirección</ion-label>
+              <ion-input 
+                type="text" 
+                [(ngModel)]="profileData.address" 
+                name="address"
+                placeholder="Ingresa tu dirección">
+              </ion-input>
+            </ion-item>
+
+            <div class="error-message" *ngIf="errorMessage">
+              <ion-text color="danger">
+                <p>{{ errorMessage }}</p>
+              </ion-text>
+            </div>
+
+            <div class="button-container">
+              <ion-button 
+                expand="block" 
+                type="submit" 
+                [disabled]="saving"
+                color="primary">
+                <ion-spinner *ngIf="saving" name="crescent"></ion-spinner>
+                <ion-icon *ngIf="!saving" name="save-outline" slot="start"></ion-icon>
+                <span *ngIf="!saving">Actualizar Perfil</span>
+              </ion-button>
+            </div>
+          </form>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Actions Card -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Acciones</ion-card-title>
+        </ion-card-header>
+
+        <ion-card-content>
+          <div class="actions-container">
+            <ion-button 
+              expand="block" 
+              fill="outline" 
+              color="danger"
+              (click)="logout()">
+              <ion-icon name="log-out-outline" slot="start"></ion-icon>
+              Cerrar Sesión
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Error State -->
+    <div *ngIf="!loading && !user && errorMessage" class="error-container">
+      <ion-text color="danger">
+        <h3>Error al cargar el perfil</h3>
+        <p>{{ errorMessage }}</p>
+      </ion-text>
+      <ion-button expand="block" (click)="loadProfile()">
+        Reintentar
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Success Toast -->
+  <ion-toast
+    [isOpen]="showToastMessage"
+    [message]="successMessage"
+    duration="3000"
+    color="success"
+    position="top"
+    (didDismiss)="onToastDismiss()">
+  </ion-toast>
+</ion-content>

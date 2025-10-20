@@ -1,0 +1,161 @@
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  
+  ion-spinner {
+    margin-bottom: 1rem;
+  }
+}
+
+.user-card {
+  margin: 0.5rem;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  
+  ion-card-header {
+    padding-bottom: 0.5rem;
+  }
+  
+  ion-avatar {
+    width: 50px;
+    height: 50px;
+    
+    ion-icon {
+      font-size: 24px;
+      color: var(--ion-color-medium);
+    }
+  }
+  
+  ion-card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  ion-chip {
+    font-size: 0.8rem;
+    font-weight: 500;
+  }
+}
+
+.stat-item {
+  text-align: center;
+  padding: 0.5rem;
+  
+  .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 0.25rem;
+    
+    &.text-success {
+      color: var(--ion-color-success);
+    }
+    
+    &.text-danger {
+      color: var(--ion-color-danger);
+    }
+    
+    &.text-primary {
+      color: var(--ion-color-primary);
+    }
+  }
+  
+  .stat-label {
+    font-size: 0.9rem;
+    color: var(--ion-color-medium);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+ion-searchbar {
+  --background: var(--ion-color-light);
+  --border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+ion-select {
+  --placeholder-color: var(--ion-color-medium);
+}
+
+ion-item {
+  --background: transparent;
+  --border-color: transparent;
+  
+  ion-label h3 {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--ion-color-dark);
+    margin-bottom: 0.25rem;
+  }
+  
+  ion-label p {
+    font-size: 0.9rem;
+    color: var(--ion-color-medium);
+    margin: 0;
+  }
+}
+
+ion-button {
+  --border-radius: 8px;
+  font-weight: 500;
+  
+  &[fill="outline"] {
+    --border-width: 1.5px;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .user-card {
+    margin: 0.25rem;
+    
+    ion-card-content {
+      padding: 1rem;
+    }
+    
+    ion-row ion-col {
+      padding: 0.25rem;
+    }
+  }
+  
+  .stat-item .stat-number {
+    font-size: 1.5rem;
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .user-card {
+    box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+  }
+  
+  ion-searchbar {
+    --background: var(--ion-color-dark);
+  }
+}
+
+// Animation for cards
+.user-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Status indicators
+ion-chip {
+  ion-icon {
+    margin-right: 0.25rem;
+  }
+}
+
+// Pagination styles
+ion-card:last-child {
+  margin-bottom: 2rem;
+}

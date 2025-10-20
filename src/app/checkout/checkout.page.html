@@ -1,0 +1,290 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-button (click)="goBack()">
+        <ion-icon name="arrow-back-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-title>
+      <div class="header-title">
+        <ion-icon name="card-outline"></ion-icon>
+        <span>Finalizar Compra</span>
+      </div>
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="checkout-content">
+  <form (ngSubmit)="processOrder()" #checkoutForm="ngForm">
+    
+    <!-- Main Layout Container -->
+    <div class="checkout-container">
+      
+      <!-- Left Column - Forms -->
+      <div class="forms-column">
+        
+        <!-- Shipping Address -->
+        <ion-card class="address-card compact-card">
+          <ion-card-header>
+            <ion-card-title>
+              <ion-icon name="location-outline"></ion-icon>
+              Dirección de Envío
+            </ion-card-title>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <div class="form-grid">
+              <ion-item class="form-item">
+                <ion-label position="stacked">Calle y Número *</ion-label>
+                <ion-input 
+                  [(ngModel)]="shippingAddress.street" 
+                  name="street"
+                  required
+                  placeholder="Ej: Av. Reforma 123">
+                </ion-input>
+              </ion-item>
+              
+              <div class="form-row">
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">Ciudad *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="shippingAddress.city" 
+                    name="city"
+                    required
+                    placeholder="Lima">
+                  </ion-input>
+                </ion-item>
+                
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">Estado *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="shippingAddress.state" 
+                    name="state"
+                    required
+                    placeholder="Lima">
+                  </ion-input>
+                </ion-item>
+              </div>
+              
+              <div class="form-row">
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">Código Postal *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="shippingAddress.postal_code" 
+                    name="postal_code"
+                    required
+                    type="text"
+                    placeholder="15001">
+                  </ion-input>
+                </ion-item>
+                
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">País *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="shippingAddress.country" 
+                    name="country"
+                    required
+                    placeholder="México">
+                  </ion-input>
+                </ion-item>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Billing Address -->
+        <ion-card class="address-card compact-card">
+          <ion-card-header>
+            <ion-card-title>
+              <ion-icon name="card-outline"></ion-icon>
+              Dirección de Facturación
+            </ion-card-title>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <ion-item class="checkbox-item">
+              <ion-checkbox 
+                [(ngModel)]="sameAsShipping" 
+                name="sameAsShipping"
+                (ionChange)="onSameAsShippingChange()">
+              </ion-checkbox>
+              <ion-label class="ion-margin-start">
+                Usar la misma dirección de envío
+              </ion-label>
+            </ion-item>
+            
+            <div class="form-grid" *ngIf="!sameAsShipping">
+              <ion-item class="form-item">
+                <ion-label position="stacked">Calle y Número *</ion-label>
+                <ion-input 
+                  [(ngModel)]="billingAddress.street" 
+                  name="billingStreet"
+                  [required]="!sameAsShipping"
+                  placeholder="Ej: Av. Reforma 123">
+                </ion-input>
+              </ion-item>
+              
+              <div class="form-row">
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">Ciudad *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="billingAddress.city" 
+                    name="billingCity"
+                    [required]="!sameAsShipping"
+                    placeholder="Lima">
+                  </ion-input>
+                </ion-item>
+                
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">Estado *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="billingAddress.state" 
+                    name="billingState"
+                    [required]="!sameAsShipping"
+                    placeholder="Lima">
+                  </ion-input>
+                </ion-item>
+              </div>
+              
+              <div class="form-row">
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">Código Postal *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="billingAddress.postal_code" 
+                    name="billing_postal_code"
+                    required
+                    type="text"
+                    placeholder="15001">
+                  </ion-input>
+                </ion-item>
+                
+                <ion-item class="form-item half-width">
+                  <ion-label position="stacked">País *</ion-label>
+                  <ion-input 
+                    [(ngModel)]="billingAddress.country" 
+                    name="billingCountry"
+                    [required]="!sameAsShipping"
+                    placeholder="México">
+                  </ion-input>
+                </ion-item>
+              </div>
+            </div>
+          </ion-card-content>
+        </ion-card>
+
+        <!-- Order Notes -->
+        <ion-card class="notes-card compact-card">
+          <ion-card-header>
+            <ion-card-title>
+              <ion-icon name="chatbox-outline"></ion-icon>
+              Notas del Pedido
+            </ion-card-title>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <ion-item class="form-item">
+              <ion-label position="stacked">Instrucciones especiales (opcional)</ion-label>
+              <ion-textarea 
+                [(ngModel)]="orderNotes" 
+                name="notes"
+                rows="2"
+                placeholder="Ej: Entregar en horario de oficina...">
+              </ion-textarea>
+            </ion-item>
+          </ion-card-content>
+        </ion-card>
+      </div>
+
+      <!-- Right Column - Summary -->
+      <div class="summary-column">
+        
+        <!-- Order Summary -->
+        <ion-card class="summary-card sticky-summary">
+          <ion-card-header>
+            <ion-card-title>
+              <ion-icon name="receipt-outline"></ion-icon>
+              Resumen del Pedido
+            </ion-card-title>
+          </ion-card-header>
+          
+          <ion-card-content>
+            <div class="order-items">
+              <div class="item-row" *ngFor="let item of cartItems">
+                <div class="item-info">
+                  <h4>{{ item.product.name }}</h4>
+                  <p>{{ item.quantity }} x S/. {{ item.product.price | number:'1.2-2' }}</p>
+                </div>
+                <div class="item-total">
+                  S/. {{ item.subtotal | number:'1.2-2' }}
+                </div>
+              </div>
+            </div>
+            
+            <div class="totals-section">
+              <div class="total-row">
+                <span>Subtotal:</span>
+                <span>S/. {{ subtotal | number:'1.2-2' }}</span>
+              </div>
+              <div class="total-row">
+                <span>IGV (18%):</span>
+                <span>S/. {{ tax | number:'1.2-2' }}</span>
+              </div>
+              <div class="total-row">
+                <span>Envío:</span>
+                <span>S/. {{ shippingCost | number:'1.2-2' }}</span>
+              </div>
+              <div class="total-row final-total">
+                <span><strong>Total:</strong></span>
+                <span><strong>S/. {{ total | number:'1.2-2' }}</strong></span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+              <ion-button 
+                expand="block" 
+                size="large" 
+                color="success"
+                type="submit"
+                [disabled]="!checkoutForm.form.valid || processing"
+                class="primary-button">
+                <ion-icon name="card-outline" slot="start"></ion-icon>
+                <span *ngIf="!processing">Confirmar Pedido</span>
+                <span *ngIf="processing">Procesando...</span>
+              </ion-button>
+              
+              <ion-button 
+                expand="block" 
+                fill="outline" 
+                color="medium"
+                (click)="goBack()"
+                [disabled]="processing"
+                class="secondary-button">
+                <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+                Volver al Carrito
+              </ion-button>
+            </div>
+          </ion-card-content>
+        </ion-card>
+      </div>
+    </div>
+  </form>
+
+  <!-- Loading Overlay -->
+  <div class="loading-overlay" *ngIf="processing">
+    <div class="loading-content">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Procesando tu pedido...</p>
+    </div>
+  </div>
+</ion-content>
+
+<!-- Toast Messages -->
+<ion-toast
+  [isOpen]="showToast"
+  [message]="toastMessage"
+  [duration]="4000"
+  [color]="toastColor"
+  (didDismiss)="dismissToast()">
+</ion-toast>

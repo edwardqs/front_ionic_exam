@@ -1,0 +1,258 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/users"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ getPageTitle() }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">{{ getPageTitle() }}</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <ion-text>
+      <p>Cargando usuario...</p>
+    </ion-text>
+  </div>
+
+  <!-- User Form -->
+  <div *ngIf="!loading" class="form-container">
+    
+    <!-- Información Personal -->
+    <ion-card class="form-section">
+      <ion-card-header>
+        <ion-card-title class="section-title">
+          <ion-icon name="person-outline" class="title-icon"></ion-icon>
+          Información Personal
+        </ion-card-title>
+        <ion-card-subtitle>Datos básicos del usuario</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="form-grid">
+          <!-- Nombre -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">
+              <span class="required-field">Nombre Completo *</span>
+            </ion-label>
+            <ion-input
+              [(ngModel)]="user.name"
+              type="text"
+              placeholder="Ingresa el nombre completo"
+              required
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <!-- Email -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">
+              <span class="required-field">Email *</span>
+            </ion-label>
+            <ion-input
+              [(ngModel)]="user.email"
+              type="email"
+              placeholder="usuario@ejemplo.com"
+              required
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+        </div>
+
+        <div class="form-grid">
+          <!-- Teléfono -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">
+              Teléfono
+            </ion-label>
+            <ion-input
+              [(ngModel)]="user.phone"
+              type="tel"
+              placeholder="+57 300 123 4567"
+              class="custom-input">
+            </ion-input>
+          </ion-item>
+
+          <!-- Dirección -->
+          <ion-item class="form-item full-width">
+            <ion-label position="stacked">
+              Dirección
+            </ion-label>
+            <ion-textarea
+              [(ngModel)]="user.address"
+              placeholder="Dirección completa del usuario"
+              rows="2"
+              class="custom-textarea">
+            </ion-textarea>
+          </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Configuración de Cuenta -->
+    <ion-card class="form-section">
+      <ion-card-header>
+        <ion-card-title class="section-title">
+          <ion-icon name="settings-outline" class="title-icon"></ion-icon>
+          Configuración de Cuenta
+        </ion-card-title>
+        <ion-card-subtitle>Permisos y estado del usuario</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="config-grid">
+          <!-- Rol -->
+          <ion-item class="form-item">
+            <ion-label position="stacked">
+              <span class="required-field">Rol del Usuario *</span>
+            </ion-label>
+            <ion-select
+              [(ngModel)]="user.role"
+              (ionChange)="onRoleChange()"
+              placeholder="Selecciona un rol"
+              interface="popover"
+              class="custom-select">
+              <ion-select-option value="customer">
+                <ion-icon name="person-outline" slot="start"></ion-icon>
+                Cliente
+              </ion-select-option>
+              <ion-select-option value="admin">
+                <ion-icon name="shield-outline" slot="start"></ion-icon>
+                Administrador
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <!-- Estado Activo -->
+          <ion-item class="form-item status-item">
+            <ion-label>
+              <h3 class="status-title">Estado del Usuario</h3>
+              <p class="status-description">
+                <ion-icon [name]="user.is_active ? 'checkmark-circle' : 'close-circle'" 
+                         [color]="user.is_active ? 'success' : 'danger'"></ion-icon>
+                {{ user.is_active ? 'Usuario activo' : 'Usuario inactivo' }}
+              </p>
+            </ion-label>
+            <ion-toggle
+              [(ngModel)]="user.is_active"
+              (ionChange)="onStatusChange()"
+              slot="end"
+              class="status-toggle">
+            </ion-toggle>
+          </ion-item>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Información del Sistema -->
+    <ion-card *ngIf="isEditing && user.created_at" class="form-section info-card">
+      <ion-card-header>
+        <ion-card-title class="section-title">
+          <ion-icon name="information-circle-outline" class="title-icon"></ion-icon>
+          Información del Sistema
+        </ion-card-title>
+        <ion-card-subtitle>Datos técnicos y de auditoría</ion-card-subtitle>
+      </ion-card-header>
+
+      <ion-card-content>
+        <div class="info-grid">
+          <div class="info-item">
+            <ion-label>
+              <h4>ID del Usuario</h4>
+              <p>{{ user.id }}</p>
+            </ion-label>
+          </div>
+          
+          <div class="info-item">
+            <ion-label>
+              <h4>Fecha de Registro</h4>
+              <p>{{ user.created_at | date:'dd/MM/yyyy HH:mm' }}</p>
+            </ion-label>
+          </div>
+          
+          <div class="info-item" *ngIf="user.updated_at">
+            <ion-label>
+              <h4>Última Actualización</h4>
+              <p>{{ user.updated_at | date:'dd/MM/yyyy HH:mm' }}</p>
+            </ion-label>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Alertas y Notificaciones -->
+    <div class="alerts-section">
+      <!-- Warning Card for Admin Role -->
+      <ion-card *ngIf="user.role === 'admin'" class="alert-card warning-card">
+        <ion-card-content>
+          <div class="alert-content">
+            <ion-icon name="shield-checkmark-outline" class="alert-icon"></ion-icon>
+            <div class="alert-text">
+              <h3>Permisos de Administrador</h3>
+              <p>Este usuario tendrá acceso completo al sistema, incluyendo la gestión de productos, categorías, pedidos y otros usuarios.</p>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Warning Card for Inactive User -->
+      <ion-card *ngIf="!user.is_active" class="alert-card danger-card">
+        <ion-card-content>
+          <div class="alert-content">
+            <ion-icon name="close-circle-outline" class="alert-icon"></ion-icon>
+            <div class="alert-text">
+              <h3>Usuario Inactivo</h3>
+              <p>Este usuario no podrá iniciar sesión ni acceder al sistema hasta que sea reactivado.</p>
+            </div>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Action Buttons -->
+    <ion-card class="actions-card">
+      <ion-card-content>
+        <div class="actions-container">
+          <ion-button
+            expand="block"
+            (click)="saveUser()"
+            [disabled]="saving"
+            color="primary"
+            size="large"
+            class="primary-action">
+            <ion-spinner *ngIf="saving" name="crescent" slot="start"></ion-spinner>
+            <ion-icon *ngIf="!saving" name="save-outline" slot="start"></ion-icon>
+            {{ getSaveButtonText() }}
+          </ion-button>
+
+          <ion-button
+            expand="block"
+            fill="outline"
+            (click)="goBack()"
+            [disabled]="saving"
+            size="large"
+            class="secondary-action">
+            <ion-icon name="arrow-back-outline" slot="start"></ion-icon>
+            Cancelar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Toast Messages -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [duration]="3000"
+    [color]="toastColor"
+    (didDismiss)="dismissToast()">
+  </ion-toast>
+</ion-content>

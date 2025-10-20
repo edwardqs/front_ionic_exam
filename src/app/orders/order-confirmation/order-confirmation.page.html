@@ -1,0 +1,173 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Confirmación de Pedido</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="confirmation-content">
+  <!-- Loading State -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <p>Cargando detalles del pedido...</p>
+  </div>
+
+  <!-- Error State -->
+  <div *ngIf="error && !loading" class="error-container">
+    <ion-icon name="alert-circle-outline" color="danger"></ion-icon>
+    <h2>Error</h2>
+    <p>{{ error }}</p>
+    <ion-button fill="outline" (click)="goToHome()">
+      <ion-icon name="home-outline" slot="start"></ion-icon>
+      Ir al Inicio
+    </ion-button>
+  </div>
+
+  <!-- Success State -->
+  <div *ngIf="order && !loading && !error" class="success-container">
+    <!-- Success Header -->
+    <div class="success-header">
+      <ion-icon name="checkmark-circle-outline" color="success" class="success-icon"></ion-icon>
+      <h1>¡Pedido Confirmado!</h1>
+      <p class="success-message">Tu pedido ha sido creado exitosamente</p>
+    </div>
+
+    <!-- Order Summary Card -->
+    <ion-card class="order-summary-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="receipt-outline"></ion-icon>
+          Resumen del Pedido
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="order-info">
+          <div class="info-row">
+            <span class="label">Número de Pedido:</span>
+            <span class="value">{{ order.order_number }}</span>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">Estado:</span>
+            <ion-badge [color]="getStatusColor(order.status)">
+              {{ getStatusText(order.status) }}
+            </ion-badge>
+          </div>
+          
+          <div class="info-row">
+            <span class="label">Fecha:</span>
+            <span class="value">{{ order.created_at | date:'dd/MM/yyyy HH:mm' }}</span>
+          </div>
+          
+          <div class="info-row total-row">
+            <span class="label">Total:</span>
+            <span class="value total-amount">S/. {{ order.total | number:'1.2-2' }}</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Order Items -->
+    <ion-card class="items-card" *ngIf="order.items && order.items.length > 0">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="cube-outline"></ion-icon>
+          Productos Pedidos
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="order-items">
+          <div class="item-row" *ngFor="let item of order.items">
+            <div class="item-info">
+              <h4>{{ item.product_name }}</h4>
+              <p>Cantidad: {{ item.quantity }} × S/. {{ item.product_price | number:'1.2-2' }}</p>
+            </div>
+            <div class="item-total">
+              S/. {{ item.subtotal | number:'1.2-2' }}
+            </div>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Shipping Address -->
+    <ion-card class="address-card" *ngIf="order.shipping_address">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="location-outline"></ion-icon>
+          Dirección de Envío
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="address-info">
+          <p>{{ order.shipping_address.street }}</p>
+          <p>{{ order.shipping_address.city }}, {{ order.shipping_address.state }}</p>
+          <p>{{ order.shipping_address.postal_code }}, {{ order.shipping_address.country }}</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Order Notes -->
+    <ion-card class="notes-card" *ngIf="order.notes">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="document-text-outline"></ion-icon>
+          Notas del Pedido
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <p>{{ order.notes }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Next Steps -->
+    <ion-card class="next-steps-card">
+      <ion-card-header>
+        <ion-card-title>
+          <ion-icon name="time-outline"></ion-icon>
+          ¿Qué sigue?
+        </ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <div class="steps-list">
+          <div class="step">
+            <ion-icon name="checkmark-circle" color="success"></ion-icon>
+            <span>Pedido recibido y confirmado</span>
+          </div>
+          <div class="step">
+            <ion-icon name="ellipse-outline" color="medium"></ion-icon>
+            <span>Procesamiento y preparación</span>
+          </div>
+          <div class="step">
+            <ion-icon name="ellipse-outline" color="medium"></ion-icon>
+            <span>Envío a tu dirección</span>
+          </div>
+          <div class="step">
+            <ion-icon name="ellipse-outline" color="medium"></ion-icon>
+            <span>Entrega completada</span>
+          </div>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons">
+      <ion-button expand="block" fill="solid" color="primary" (click)="continueShopping()">
+        <ion-icon name="storefront-outline" slot="start"></ion-icon>
+        Seguir Comprando
+      </ion-button>
+      
+      <ion-button expand="block" fill="outline" color="medium" (click)="goToHome()">
+        <ion-icon name="home-outline" slot="start"></ion-icon>
+        Ir al Inicio
+      </ion-button>
+    </div>
+  </div>
+</ion-content>

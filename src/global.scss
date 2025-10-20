@@ -35,3 +35,86 @@
 /* @import "@ionic/angular/css/palettes/dark.always.css"; */
 /* @import "@ionic/angular/css/palettes/dark.class.css"; */
 @import '@ionic/angular/css/palettes/dark.system.css';
+
+/**
+ * Global Dark Mode Styles
+ * -----------------------------------------------------
+ * Ensure proper dark mode styling across all components
+ */
+
+body.dark {
+  background-color: #1e1e1e !important;
+  
+  // Force dark background on the main app
+  ion-app {
+    --ion-background-color: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+  }
+  
+  // Force dark backgrounds on all content areas
+  ion-content {
+    --background: #1e1e1e !important;
+    --color: #ffffff !important;
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  // Force dark header styling
+  ion-header {
+    background-color: #1e1e1e !important;
+    
+    ion-toolbar {
+      --background: #1e1e1e !important;
+      --color: #ffffff !important;
+      background-color: #1e1e1e !important;
+      color: #ffffff !important;
+    }
+  }
+  
+  // Force dark page backgrounds
+  .ion-page {
+    background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+  
+  // Force dark tab bar
+  ion-tab-bar {
+    --background: #1e1e1e !important;
+    background-color: #1e1e1e !important;
+    border-top: 1px solid #333333 !important;
+  }
+  
+  ion-tab-button {
+    --color: #8c8c8c !important;
+    --color-selected: #3880ff !important;
+    color: #8c8c8c !important;
+    
+    &.tab-selected {
+      color: #3880ff !important;
+    }
+  }
+  
+  // Force dark router outlet
+  ion-router-outlet {
+    background-color: #1e1e1e !important;
+  }
+  
+  // Force dark backgrounds on any remaining white elements
+  * {
+    &[style*="background-color: white"],
+    &[style*="background-color: #ffffff"],
+    &[style*="background-color: #fff"] {
+      background-color: #1e1e1e !important;
+    }
+  }
+  
+  // Force dark on all possible containers
+  .container,
+  .main-content,
+  .page-content,
+  .content-area {
+    background-color: #1e1e1e !important;
+    color: #ffffff !important;
+  }
+}

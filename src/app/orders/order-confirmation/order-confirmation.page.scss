@@ -1,0 +1,325 @@
+.confirmation-content {
+  --background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    gap: 16px;
+    
+    ion-spinner {
+      --color: var(--ion-color-primary);
+      transform: scale(1.5);
+    }
+    
+    p {
+      color: var(--ion-color-medium);
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+  
+  .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 50vh;
+    padding: 20px;
+    text-align: center;
+    gap: 16px;
+    
+    ion-icon {
+      font-size: 64px;
+    }
+    
+    h2 {
+      color: var(--ion-color-danger);
+      margin: 0;
+    }
+    
+    p {
+      color: var(--ion-color-medium);
+      margin: 0;
+    }
+  }
+  
+  .success-container {
+    padding: 20px;
+    padding-bottom: 100px;
+  }
+  
+  .success-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    
+    .success-icon {
+      font-size: 80px;
+      margin-bottom: 16px;
+      animation: bounceIn 0.8s ease-out;
+    }
+    
+    h1 {
+      color: white;
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0 0 8px 0;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    
+    .success-message {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      margin: 0;
+    }
+  }
+  
+  ion-card {
+    margin: 16px 0;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    
+    ion-card-header {
+      padding: 20px 20px 0 20px;
+      
+      ion-card-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--ion-color-dark);
+        
+        ion-icon {
+          font-size: 24px;
+          color: var(--ion-color-primary);
+        }
+      }
+    }
+    
+    ion-card-content {
+      padding: 16px 20px 20px 20px;
+    }
+  }
+  
+  .order-summary-card {
+    .order-info {
+      .info-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        &.total-row {
+          padding-top: 16px;
+          margin-top: 8px;
+          border-top: 2px solid var(--ion-color-primary);
+          border-bottom: none;
+          
+          .label {
+            font-weight: 700;
+            font-size: 18px;
+          }
+          
+          .total-amount {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--ion-color-primary);
+          }
+        }
+        
+        .label {
+          font-weight: 500;
+          color: var(--ion-color-medium);
+        }
+        
+        .value {
+          font-weight: 600;
+          color: var(--ion-color-dark);
+        }
+        
+        ion-badge {
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+      }
+    }
+  }
+  
+  .items-card {
+    .order-items {
+      .item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        padding: 16px 0;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        
+        &:last-child {
+          border-bottom: none;
+        }
+        
+        .item-info {
+          flex: 1;
+          
+          h4 {
+            margin: 0 0 4px 0;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--ion-color-dark);
+          }
+          
+          p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--ion-color-medium);
+          }
+        }
+        
+        .item-total {
+          font-weight: 600;
+          font-size: 16px;
+          color: var(--ion-color-primary);
+          margin-left: 16px;
+        }
+      }
+    }
+  }
+  
+  .address-card {
+    .address-info {
+      p {
+        margin: 4px 0;
+        color: var(--ion-color-dark);
+        line-height: 1.5;
+        
+        &:first-child {
+          font-weight: 600;
+        }
+      }
+    }
+  }
+  
+  .notes-card {
+    ion-card-content {
+      p {
+        margin: 0;
+        color: var(--ion-color-dark);
+        line-height: 1.6;
+        font-style: italic;
+      }
+    }
+  }
+  
+  .next-steps-card {
+    .steps-list {
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 12px 0;
+        
+        ion-icon {
+          font-size: 20px;
+          flex-shrink: 0;
+        }
+        
+        span {
+          color: var(--ion-color-dark);
+          font-weight: 500;
+        }
+      }
+    }
+  }
+  
+  .action-buttons {
+    margin-top: 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    
+    ion-button {
+      height: 48px;
+      font-weight: 600;
+      border-radius: 12px;
+      
+      &[fill="solid"] {
+        --box-shadow: 0 4px 16px rgba(var(--ion-color-primary-rgb), 0.3);
+      }
+      
+      &[fill="outline"] {
+        --border-width: 2px;
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .confirmation-content {
+    --background: linear-gradient(135deg, #2d3748 0%, #4a5568 100%);
+    
+    .success-header {
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    ion-card {
+      background: rgba(0, 0, 0, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+  }
+}
+
+// Animations
+@keyframes bounceIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Responsive design
+@media (min-width: 768px) {
+  .confirmation-content {
+    .success-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .action-buttons {
+      flex-direction: row;
+      
+      ion-button {
+        flex: 1;
+      }
+    }
+  }
+}

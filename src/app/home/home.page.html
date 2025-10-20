@@ -1,7 +1,7 @@
 <ion-header [translucent]="true">
   <ion-toolbar>
     <ion-title>
-      Blank
+      Mi Tienda
     </ion-title>
   </ion-toolbar>
 </ion-header>
@@ -9,12 +9,63 @@
 <ion-content [fullscreen]="true">
   <ion-header collapse="condense">
     <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
+      <ion-title size="large">Mi Tienda</ion-title>
     </ion-toolbar>
   </ion-header>
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div class="container">
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando datos...</p>
+    </div>
+
+    <!-- Content when not loading -->
+    <div *ngIf="!loading">
+      <!-- Categorías Section -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Categorías</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div *ngIf="categories.length === 0">
+            <p>No hay categorías disponibles</p>
+          </div>
+          <ion-item *ngFor="let category of categories" lines="none">
+            <ion-label>
+              <h3>{{ category.name }}</h3>
+              <p *ngIf="category.description">{{ category.description }}</p>
+            </ion-label>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Productos Section -->
+      <ion-card>
+        <ion-card-header>
+          <ion-card-title>Productos Destacados</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+          <div *ngIf="products.length === 0">
+            <p>No hay productos disponibles</p>
+          </div>
+          <ion-item *ngFor="let product of products" lines="none">
+            <ion-label>
+              <h3>{{ product.name }}</h3>
+              <p *ngIf="product.description">{{ product.description }}</p>
+              <p><strong>Precio: S/. {{ product.price }}</strong></p>
+              <p *ngIf="product.category"><small>Categoría: {{ product.category.name }}</small></p>
+            </ion-label>
+          </ion-item>
+        </ion-card-content>
+      </ion-card>
+
+      <!-- Refresh Button -->
+      <div class="refresh-container">
+        <ion-button expand="block" (click)="loadData()">
+          Actualizar Datos
+        </ion-button>
+      </div>
+    </div>
   </div>
 </ion-content>

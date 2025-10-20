@@ -1,0 +1,48 @@
+<ion-tabs>
+  <ion-tab-bar slot="bottom">
+    <ion-tab-button tab="home" href="/tabs/home">
+      <ion-icon name="home-outline"></ion-icon>
+      <ion-label>Inicio</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="products" href="/tabs/products" *ngIf="isAdmin">
+      <ion-icon name="cube-outline"></ion-icon>
+      <ion-label>Productos</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="catalog" href="/tabs/catalog" *ngIf="!isAdmin">
+      <ion-icon name="storefront-outline"></ion-icon>
+      <ion-label>Catálogo</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="order-history" href="/tabs/order-history" *ngIf="!isAdmin">
+      <ion-icon name="receipt-outline"></ion-icon>
+      <ion-label>Mis Pedidos</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="categories" href="/tabs/categories" *ngIf="isAdmin">
+      <ion-icon name="layers-outline"></ion-icon>
+      <ion-label>Categorías</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="users" href="/tabs/users" *ngIf="isAdmin">
+      <ion-icon name="people-outline"></ion-icon>
+      <ion-label>Usuarios</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="admin-orders" href="/tabs/admin-orders" *ngIf="isAdmin">
+      <ion-icon name="clipboard-outline"></ion-icon>
+      <ion-label>Pedidos</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button tab="profile" href="/tabs/profile">
+      <ion-icon name="person-outline"></ion-icon>
+      <ion-label>Perfil</ion-label>
+    </ion-tab-button>
+
+    <ion-tab-button (click)="logout()">
+      <ion-icon name="log-out-outline"></ion-icon>
+      <ion-label>Salir</ion-label>
+    </ion-tab-button>
+  </ion-tab-bar>
+</ion-tabs>

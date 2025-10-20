@@ -1,0 +1,91 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Categorías</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="categories-container">
+    <!-- Search Section -->
+    <div class="search-section">
+      <ion-searchbar
+        [(ngModel)]="searchTerm"
+        (ionInput)="onSearchChange($event)"
+        placeholder="Buscar categorías..."
+        show-clear-button="focus">
+        <ion-icon name="search-outline" slot="start"></ion-icon>
+      </ion-searchbar>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando categorías...</p>
+    </div>
+
+    <!-- Categories List -->
+    <div *ngIf="!loading && filteredCategories.length > 0" class="categories-list">
+      <ion-card *ngFor="let category of filteredCategories" class="category-card">
+        <ion-card-header>
+          <ion-card-title>{{ category.name }}</ion-card-title>
+        </ion-card-header>
+        
+        <ion-card-content>
+          <p *ngIf="category.description">{{ category.description }}</p>
+          <p *ngIf="!category.description" class="no-description">Sin descripción</p>
+          
+          <!-- Admin Actions -->
+          <div *ngIf="isAdmin()" class="admin-actions">
+            <ion-button 
+              fill="outline" 
+              size="small" 
+              color="primary"
+              (click)="editCategory(category)">
+              <ion-icon name="create-outline" slot="start"></ion-icon>
+              Editar
+            </ion-button>
+            
+            <ion-button 
+              fill="outline" 
+              size="small" 
+              color="danger"
+              (click)="confirmDelete(category)">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Eliminar
+            </ion-button>
+          </div>
+        </ion-card-content>
+      </ion-card>
+    </div>
+
+    <!-- Empty State -->
+    <div *ngIf="!loading && filteredCategories.length === 0" class="empty-state">
+      <ion-icon name="search-outline" size="large"></ion-icon>
+      <h3>No se encontraron categorías</h3>
+      <p *ngIf="searchTerm">No hay categorías que coincidan con "{{ searchTerm }}"</p>
+      <p *ngIf="!searchTerm">No hay categorías disponibles</p>
+      <ion-button 
+        *ngIf="isAdmin() && !searchTerm" 
+        fill="outline" 
+        (click)="createCategory()">
+        Crear primera categoría
+      </ion-button>
+    </div>
+  </div>
+
+  <!-- Floating Action Button (Admin only) -->
+  <ion-fab *ngIf="isAdmin()" vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button (click)="createCategory()" color="primary">
+      <ion-icon name="add-outline"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+  <!-- Toast Messages -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [duration]="3000"
+    [color]="toastColor"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+</ion-content>

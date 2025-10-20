@@ -1,0 +1,112 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>Registro</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="register-container">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="text-center">
+          <ion-icon name="person-add-outline" size="large"></ion-icon>
+          <h2>Crear Cuenta</h2>
+        </ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <form (ngSubmit)="onRegister()">
+          <ion-item>
+            <ion-label position="stacked">Nombre</ion-label>
+            <ion-input 
+              type="text" 
+              [(ngModel)]="userData.name" 
+              name="name"
+              placeholder="Ingresa tu nombre completo"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Email</ion-label>
+            <ion-input 
+              type="email" 
+              [(ngModel)]="userData.email" 
+              name="email"
+              placeholder="Ingresa tu email"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Contraseña</ion-label>
+            <ion-input 
+              type="password" 
+              [(ngModel)]="userData.password" 
+              name="password"
+              placeholder="Ingresa tu contraseña"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Confirmar Contraseña</ion-label>
+            <ion-input 
+              type="password" 
+              [(ngModel)]="userData.password_confirmation" 
+              name="password_confirmation"
+              placeholder="Confirma tu contraseña"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Teléfono (Opcional)</ion-label>
+            <ion-input 
+              type="tel" 
+              [(ngModel)]="userData.phone" 
+              name="phone"
+              placeholder="Ingresa tu número de teléfono">
+            </ion-input>
+          </ion-item>
+
+          <ion-item>
+            <ion-label position="stacked">Dirección (Opcional)</ion-label>
+            <ion-input 
+              type="text" 
+              [(ngModel)]="userData.address" 
+              name="address"
+              placeholder="Ingresa tu dirección">
+            </ion-input>
+          </ion-item>
+
+          <div class="error-message" *ngIf="errorMessage">
+            <ion-text color="danger">
+              <p>{{ errorMessage }}</p>
+            </ion-text>
+          </div>
+
+          <div class="button-container">
+            <ion-button 
+              expand="block" 
+              type="submit" 
+              [disabled]="loading"
+              color="primary">
+              <ion-spinner *ngIf="loading" name="crescent"></ion-spinner>
+              <span *ngIf="!loading">Crear Cuenta</span>
+            </ion-button>
+
+            <ion-button 
+              expand="block" 
+              fill="outline" 
+              (click)="goToLogin()"
+              [disabled]="loading">
+              <ion-icon name="log-in-outline" slot="start"></ion-icon>
+              Ya tengo cuenta
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

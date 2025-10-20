@@ -1,0 +1,133 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Editar Producto' : 'Crear Producto' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="form-container">
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando producto...</p>
+    </div>
+
+    <!-- Product Form -->
+    <ion-card *ngIf="!loading">
+      <ion-card-header>
+        <ion-card-title>{{ isEditing ? 'Editar Producto' : 'Nuevo Producto' }}</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <form (ngSubmit)="saveProduct()">
+          <!-- Product Name -->
+          <ion-item>
+            <ion-label position="stacked">Nombre del Producto *</ion-label>
+            <ion-input 
+              [(ngModel)]="product.name" 
+              name="name"
+              placeholder="Ingrese el nombre del producto"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <!-- Product Description -->
+          <ion-item>
+            <ion-label position="stacked">Descripción</ion-label>
+            <ion-textarea 
+              [(ngModel)]="product.description" 
+              name="description"
+              placeholder="Ingrese la descripción del producto"
+              rows="3">
+            </ion-textarea>
+          </ion-item>
+
+          <!-- Product Price -->
+          <ion-item>
+            <ion-label position="stacked">Precio *</ion-label>
+            <ion-input 
+              [(ngModel)]="product.price" 
+              name="price"
+              type="number"
+              step="0.01"
+              min="0"
+              placeholder="0.00"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <!-- Product Stock -->
+          <ion-item>
+            <ion-label position="stacked">Stock *</ion-label>
+            <ion-input 
+              [(ngModel)]="product.stock" 
+              name="stock"
+              type="number"
+              min="0"
+              placeholder="0"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <!-- Product SKU -->
+          <ion-item>
+            <ion-label position="stacked">SKU *</ion-label>
+            <ion-input 
+              [(ngModel)]="product.sku" 
+              name="sku"
+              placeholder="Ingrese el código SKU del producto"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <!-- Category Selection -->
+          <ion-item>
+            <ion-label position="stacked">Categoría *</ion-label>
+            <ion-select 
+              [(ngModel)]="product.category_id" 
+              name="category_id"
+              placeholder="Seleccione una categoría"
+              required>
+              <ion-select-option *ngFor="let category of categories" [value]="category.id">
+                {{ category.name }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+
+          <!-- Action Buttons -->
+          <div class="button-container">
+            <ion-button 
+              expand="block" 
+              type="submit" 
+              [disabled]="saving"
+              color="primary">
+              <ion-spinner *ngIf="saving" name="crescent" slot="start"></ion-spinner>
+              {{ saving ? 'Guardando...' : (isEditing ? 'Actualizar Producto' : 'Crear Producto') }}
+            </ion-button>
+            
+            <ion-button 
+              expand="block" 
+              fill="outline" 
+              color="medium"
+              (click)="goBack()"
+              [disabled]="saving">
+              Cancelar
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Toast Messages -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [duration]="3000"
+    [color]="toastColor"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+</ion-content>

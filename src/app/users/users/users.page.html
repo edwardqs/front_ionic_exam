@@ -1,0 +1,285 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Gestión de Usuarios</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="toggleStatistics()" fill="clear">
+        <ion-icon name="stats-chart-outline"></ion-icon>
+      </ion-button>
+      <ion-button (click)="refreshUsers()" fill="clear">
+        <ion-icon name="refresh-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Gestión de Usuarios</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <!-- Statistics Card -->
+  <ion-card *ngIf="showStatistics && statistics">
+    <ion-card-header>
+      <ion-card-title>
+        <ion-icon name="stats-chart-outline"></ion-icon>
+        Estadísticas de Usuarios
+      </ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-grid>
+        <ion-row>
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <div class="stat-number">{{ statistics.total_users }}</div>
+              <div class="stat-label">Total</div>
+            </div>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <div class="stat-number text-success">{{ statistics.active_users }}</div>
+              <div class="stat-label">Activos</div>
+            </div>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <div class="stat-number text-danger">{{ statistics.inactive_users }}</div>
+              <div class="stat-label">Inactivos</div>
+            </div>
+          </ion-col>
+          <ion-col size="6" size-md="3">
+            <div class="stat-item">
+              <div class="stat-number text-primary">{{ statistics.admin_users }}</div>
+              <div class="stat-label">Admins</div>
+            </div>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Search and Filters -->
+  <ion-card>
+    <ion-card-content>
+      <ion-searchbar 
+        [(ngModel)]="searchTerm" 
+        (ionInput)="onSearch()" 
+        placeholder="Buscar por nombre, email o teléfono..."
+        show-clear-button="focus">
+      </ion-searchbar>
+      
+      <ion-row>
+        <ion-col size="12" size-md="6">
+          <ion-item>
+            <ion-select 
+              [(ngModel)]="selectedRole" 
+              (ionChange)="onRoleChange()" 
+              placeholder="Filtrar por rol"
+              interface="popover">
+              <ion-select-option value="">Todos los roles</ion-select-option>
+              <ion-select-option value="admin">Administrador</ion-select-option>
+              <ion-select-option value="customer">Cliente</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+        <ion-col size="12" size-md="6">
+          <ion-item>
+            <ion-select 
+              [(ngModel)]="selectedStatus" 
+              (ionChange)="onStatusChange()" 
+              placeholder="Filtrar por estado"
+              interface="popover">
+              <ion-select-option value="">Todos los estados</ion-select-option>
+              <ion-select-option value="active">Activos</ion-select-option>
+              <ion-select-option value="inactive">Inactivos</ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-col>
+      </ion-row>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Loading Spinner -->
+  <div *ngIf="loading" class="loading-container">
+    <ion-spinner name="crescent"></ion-spinner>
+    <ion-text>
+      <p>Cargando usuarios...</p>
+    </ion-text>
+  </div>
+
+  <!-- No Admin Access -->
+  <ion-card *ngIf="!isAdmin && !loading">
+    <ion-card-content>
+      <ion-text color="warning">
+        <h2>Acceso Restringido</h2>
+        <p>No tienes permisos para acceder a la gestión de usuarios.</p>
+      </ion-text>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Users List -->
+  <div *ngIf="!loading && isAdmin">
+    <!-- No Users Found -->
+    <ion-card *ngIf="users.length === 0">
+      <ion-card-content>
+        <ion-text color="medium">
+          <h3>No se encontraron usuarios</h3>
+          <p>No hay usuarios que coincidan con los criterios de búsqueda.</p>
+        </ion-text>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Users Cards -->
+    <ion-card *ngFor="let user of users" class="user-card">
+      <ion-card-header>
+        <ion-row class="ion-align-items-center">
+          <ion-col size="auto">
+            <ion-avatar>
+              <ion-icon name="person-outline" size="large"></ion-icon>
+            </ion-avatar>
+          </ion-col>
+          <ion-col>
+            <ion-card-title>{{ user.name }}</ion-card-title>
+            <ion-text color="medium">
+              <p>{{ user.email }}</p>
+            </ion-text>
+          </ion-col>
+          <ion-col size="auto">
+            <ion-chip [color]="getRoleColor(user.role)">
+              {{ user.role === 'admin' ? 'Admin' : 'Cliente' }}
+            </ion-chip>
+          </ion-col>
+        </ion-row>
+      </ion-card-header>
+
+      <ion-card-content>
+        <ion-row>
+          <ion-col size="12" size-md="6">
+            <ion-item lines="none">
+              <ion-label>
+                <h3>Estado</h3>
+                <ion-chip [color]="getStatusColor(user.is_active || false)">
+                  <ion-icon [name]="user.is_active ? 'checkmark-circle-outline' : 'close-circle-outline'"></ion-icon>
+                  {{ getStatusText(user.is_active || false) }}
+                </ion-chip>
+              </ion-label>
+            </ion-item>
+          </ion-col>
+          <ion-col size="12" size-md="6" *ngIf="user.phone">
+            <ion-item lines="none">
+              <ion-label>
+                <h3>Teléfono</h3>
+                <p>{{ user.phone }}</p>
+              </ion-label>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-row *ngIf="user.address">
+          <ion-col size="12">
+            <ion-item lines="none">
+              <ion-label>
+                <h3>Dirección</h3>
+                <p>{{ user.address }}</p>
+              </ion-label>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col size="12">
+            <ion-item lines="none">
+              <ion-label>
+                <h3>Fecha de registro</h3>
+                <p>{{ formatDate(user.created_at || '') }}</p>
+              </ion-label>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+
+        <!-- Action Buttons -->
+        <ion-row class="ion-margin-top">
+          <ion-col>
+            <ion-button 
+              expand="block" 
+              fill="outline" 
+              (click)="editUser(user)">
+              <ion-icon name="create-outline" slot="start"></ion-icon>
+              Editar
+            </ion-button>
+          </ion-col>
+          <ion-col>
+            <ion-button 
+              expand="block" 
+              [color]="user.is_active ? 'warning' : 'success'"
+              fill="outline"
+              (click)="toggleUserStatus(user)">
+              <ion-icon [name]="user.is_active ? 'close-circle-outline' : 'checkmark-circle-outline'" slot="start"></ion-icon>
+              {{ user.is_active ? 'Desactivar' : 'Activar' }}
+            </ion-button>
+          </ion-col>
+          <ion-col>
+            <ion-button 
+              expand="block" 
+              color="danger" 
+              fill="outline"
+              (click)="confirmDelete(user)">
+              <ion-icon name="trash-outline" slot="start"></ion-icon>
+              Eliminar
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Pagination -->
+    <ion-card *ngIf="totalPages > 1">
+      <ion-card-content>
+        <ion-row class="ion-align-items-center">
+          <ion-col>
+            <ion-button 
+              fill="outline" 
+              (click)="previousPage()" 
+              [disabled]="currentPage === 1">
+              Anterior
+            </ion-button>
+          </ion-col>
+          <ion-col class="ion-text-center">
+            <ion-text>
+              <strong>{{ currentPage }} de {{ totalPages }}</strong>
+            </ion-text>
+          </ion-col>
+          <ion-col class="ion-text-right">
+            <ion-button 
+              fill="outline" 
+              (click)="nextPage()" 
+              [disabled]="currentPage === totalPages">
+              Siguiente
+            </ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Delete Confirmation Alert -->
+  <ion-alert
+    [isOpen]="showDeleteAlert"
+    header="Confirmar Eliminación"
+    [message]="deleteMessage"
+    [buttons]="alertButtons">
+  </ion-alert>
+
+  <!-- Toast Messages -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [duration]="3000"
+    [color]="toastColor"
+    (didDismiss)="dismissToast()">
+  </ion-toast>
+</ion-content>

@@ -1,0 +1,81 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button (click)="goBack()"></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{ isEditing ? 'Editar Categoría' : 'Crear Categoría' }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="form-container">
+    <!-- Loading Spinner -->
+    <div *ngIf="loading" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Cargando categoría...</p>
+    </div>
+
+    <!-- Category Form -->
+    <ion-card *ngIf="!loading">
+      <ion-card-header>
+        <ion-card-title>{{ isEditing ? 'Editar Categoría' : 'Nueva Categoría' }}</ion-card-title>
+      </ion-card-header>
+      
+      <ion-card-content>
+        <form (ngSubmit)="saveCategory()">
+          <!-- Category Name -->
+          <ion-item>
+            <ion-label position="stacked">Nombre de la Categoría *</ion-label>
+            <ion-input 
+              [(ngModel)]="category.name" 
+              name="name"
+              placeholder="Ingrese el nombre de la categoría"
+              required>
+            </ion-input>
+          </ion-item>
+
+          <!-- Category Description -->
+          <ion-item>
+            <ion-label position="stacked">Descripción</ion-label>
+            <ion-textarea 
+              [(ngModel)]="category.description" 
+              name="description"
+              placeholder="Ingrese la descripción de la categoría"
+              rows="4">
+            </ion-textarea>
+          </ion-item>
+
+          <!-- Action Buttons -->
+          <div class="button-container">
+            <ion-button 
+              expand="block" 
+              type="submit" 
+              [disabled]="saving"
+              color="primary">
+              <ion-spinner *ngIf="saving" name="crescent" slot="start"></ion-spinner>
+              {{ saving ? 'Guardando...' : (isEditing ? 'Actualizar Categoría' : 'Crear Categoría') }}
+            </ion-button>
+            
+            <ion-button 
+              expand="block" 
+              fill="outline" 
+              color="medium"
+              (click)="goBack()"
+              [disabled]="saving">
+              Cancelar
+            </ion-button>
+          </div>
+        </form>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Toast Messages -->
+  <ion-toast
+    [isOpen]="showToast"
+    [message]="toastMessage"
+    [duration]="3000"
+    [color]="toastColor"
+    (didDismiss)="showToast = false">
+  </ion-toast>
+</ion-content>
